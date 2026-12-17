@@ -47,3 +47,15 @@ Results are pushed to the dataset and saved as `OUTPUT` in the key-value store.
   before relying on the thumbnail-rule date.
 - Also available as an x402/MCP API for AI agents:
   https://coupang-seller-guard.carisdevil.workers.dev
+
+## Pricing (pay per event)
+
+Charged only on success: `Actor.charge()` is called after the result is stored. Input errors and failed runs are never charged, and the `policy` mode is always free.
+
+Define these events in Apify Console (Publication > Monetization > Pay per event) with prices matching the event names used in code:
+
+| Event | Trigger | Suggested price |
+| --- | --- | --- |
+| `audit` | Successful catalog audit result | $0.02 |
+| `cleanup-export` | Successful cleanup CSV export | $0.01 |
+| `compliance-check` | Successful compliance check result | $0.01 |
