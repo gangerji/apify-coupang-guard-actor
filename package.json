@@ -1,0 +1,13 @@
+{
+  "name": "coupang-guard",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Coupang Seller Guard Apify Actor: catalog audit for the 2026-12-14 listing-limit policy",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.0.0"
+  }
+}
