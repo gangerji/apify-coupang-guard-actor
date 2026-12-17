@@ -1,5 +1,5 @@
 import { Actor } from 'apify';
-import { POLICY, audit, complianceCheck, cleanupRows, rowsToCSV, bytesToBase64 } from './core.js';
+import { POLICY, audit, complianceCheck, preflightCheck, cleanupRows, rowsToCSV, bytesToBase64 } from './core.js';
 
 // Pay-per-event: charge ONLY after a successful result has been stored.
 // Input errors and any thrown failure (4xx/5xx equivalent) exit before
@@ -11,6 +11,7 @@ const CHARGE_EVENTS = {
     audit: 'audit',
     'cleanup-export': 'cleanup-export',
     'compliance-check': 'compliance-check',
+    'preflight-check': 'preflight-check',
 };
 
 async function chargeOnSuccess(mode) {
@@ -51,8 +52,11 @@ try {
         };
     } else if (mode === 'compliance-check') {
         result = complianceCheck(input);
+    } else if (mode === 'preflight-check') {
+        // Throws on invalid input before any storage/charge below.
+        result = preflightCheck(input);
     } else {
-        throw new Error(`unknown mode: ${mode} (expected audit, cleanup-export, compliance-check, or policy)`);
+        throw new Error(`unknown mode: ${mode} (expected audit, cleanup-export, compliance-check, preflight-check, or policy)`);
     }
 
     // Store the result first, then charge: a crash before this point
