@@ -35,6 +35,17 @@ Input: `{ "mode": "compliance-check", "product": { "name": "...", "options_count
 (or `products` for many). Returns a 0–100 risk score, level, issues, and fixes —
 including the representative-image text/logo enforcement rule.
 
+### `preflight-check` (등록 전 사전검수)
+등록 전에 상품 1개(또는 `products` 배치)를 사전검수합니다.
+Input: `{ "mode": "preflight-check", "product": { "name": "한일전기 무선 선풍기 BLDC 저소음 탁상용", "category": "가전디지털>계절가전>선풍기", "brand": "한일전기", "gtin": "8801234567893", "model_number": "HNF-2026", "search_keywords": ["무선선풍기", "탁상용선풍기"], "options": [{ "name": "색상", "values": ["화이트", "블랙"], "required": true }], "certifications": [{ "type": "KC", "number": "R-R-HIL-HNF2026" }] } }`
+(or `products: [...]` for a batch). Checks brand/GTIN (check digit)/model presence,
+category-required certifications (KC, children KC, food, health food, cosmetics,
+medical device, quasi-drug, parallel-import declaration), 100-char name limit,
+max 20 search keywords, forbidden words, exaggerated efficacy/medical claims,
+suspected third-party trademark use, and required purchase options.
+Returns `decision` (`pass`/`warn`/`fail`), `readiness_score`, per-check results
+with fixes, and `next_action`. A batch returns `{ checked, results }`.
+
 ### `policy`
 Returns the policy rules JSON (tiers, weekly limit, deletion rule, thumbnail rule).
 
@@ -59,3 +70,4 @@ Define these events in Apify Console (Publication > Monetization > Pay per event
 | `audit` | Successful catalog audit result | $0.02 |
 | `cleanup-export` | Successful cleanup CSV export | $0.01 |
 | `compliance-check` | Successful compliance check result | $0.01 |
+| `preflight-check` | Successful pre-registration preflight result | $0.02 |
