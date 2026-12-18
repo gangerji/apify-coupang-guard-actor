@@ -1,1 +1,12 @@
-{"actorSpecification":1,"buildTag":"latest","description":"Audits a Coupang (Korea) seller catalog against the 2026-12-01 Rocket Growth fee schedule and the mandatory-certification (KC) rules, generates a WING bulk-cleanup CSV for discontinued/low-sale options, and screens product claims for prohibited superlatives and missing disclosures. Pure analysis of data you supply - it never scrapes Coupang and never logs into your seller account.","dockerfile":"../Dockerfile","input":"./input_schema.json","output":"./output_schema.json","name":"apify-coupang-guard-actor","title":"Apify Coupang Guard Actor","version":"0.0"}
+{
+    "actorSpecification": 1,
+    "buildTag": "latest",
+    "description": "Audits a Coupang (Korea) seller catalog against the 2026-12-14 listing-quantity limit policy: option-limit usage, 13-month unsold auto-deletion risk, zombie (paused/out-of-stock) options, WING cleanup CSV export, listing compliance risk score, and pre-registration listing preflight (등록 전 사전검수: brand/GTIN/model, category certifications, name/keyword limits, forbidden & efficacy claims, trademark, purchase options; decision pass/warn/fail).",
+    "dockerfile": "../Dockerfile",
+    "environmentVariables": {},
+    "input": "./input_schema.json",
+    "name": "coupang-guard",
+    "title": "Coupang Seller Guard — Catalog Audit for Listing-Limit Policy",
+    "version": "1.1",
+    "output": "./output_schema.json"
+}
